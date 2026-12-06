@@ -50,5 +50,7 @@ chapters:
     title: "Class 24: Vector and Matrix Operations in MATLAB"
   - url: https://bu-ek125.github.io/EK125-C1-DePasquale-Slides/Class25/index.html
     title: "Class 25: MATLAB Scripts, Documentation, and File I/O"
+  - url: https://bu-ek125.github.io/EK125-C1-DePasquale-Slides/Class26/index.html
+    title: "Class 26: User Functions and Modular Programming in MATLAB"
   - url: https://bu-ek125.github.io/EK125-C1-DePasquale-Slides/DiceGames/index.html
     title: "Bonus: The Same Dice Game, Eleven Ways"
