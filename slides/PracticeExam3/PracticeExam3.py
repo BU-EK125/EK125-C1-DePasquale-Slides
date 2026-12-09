@@ -1972,6 +1972,531 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md("""
+    ## Additional Review
+
+    A few skills the practice exam doesn't fully drill on its own.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ## What's Covered
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    - **The `max(mat, 2)` trap** — a dimension argument needs the
+      empty-bracket placeholder
+    - **Implicit expansion that works** — when a mismatched shape
+      broadcasts instead of erroring
+    - **No `.+`/`.-`** — those dotted operators don't exist
+    - **Row vector times row vector** — why it errors, and the
+      transpose fix
+    - **Logical indexing's shape** — always a column, no matter the
+      source matrix
+    - **Plot order and indexing gotchas** — `savefig` before `show`;
+      subplots are 1-based
+    - **Histogram choices** — picking it for distribution shape, and
+      outlining its bars
+    - **Compound logical conditions** — `&` on a whole condition,
+      never `&&`
+    - **Corner indexing** — picking entries in both dimensions at once
+    - **`load()`'s two faces** — a struct vs. ordinary workspace
+      variables
+    - **Local functions are file-private** — invisible outside their
+      own file
+    - **`help` shows the comment block** — not the code underneath it
+    - **`diff()`** — consecutive differences, one fewer element
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md('''
+    ## The `max(mat, 2)` Trap
+
+    ```matlab
+    mat = [3, 8, 2; 9, 1, 6];
+    max(mat, 2)
+    max(mat, [], 2)
+    ```
+    ''')
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ### ✅ Answer: `[3 8 2; 9 2 6]`, then `[8; 9]`
+
+    `max(mat, 2)` has **no dimension in it at all** — `2` here is
+    just a second array, compared elementwise against `mat` (so
+    only the `1`, which is less than `2`, changes). Getting the max
+    of each *row* means passing `[]` as a placeholder second
+    argument first: `max(mat, [], 2)`.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    📖 [Review: Class 24](https://BU-EK125.github.io/EK125/class/Class24.html)
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md('''
+    ## Implicit Expansion That Works
+
+    ```matlab
+    P = [1, 2, 3; 4, 5, 6];
+    P + [100; 200]
+    ```
+
+    Compare this with Problem 3(b) above, where `N + [1; 2]`
+    errored.
+    ''')
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ### ✅ Answer: `[101 102 103; 204 205 206]`
+
+    This time the column vector's length (2) matches `P`'s **row
+    count** (2) — so implicit expansion adds `100` across every
+    entry of row 1 and `200` across every entry of row 2. The
+    earlier error wasn't about columns vs. rows in general, it was
+    specifically that the row counts didn't match.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    📖 [Review: Class 24](https://BU-EK125.github.io/EK125/class/Class24.html)
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md('''
+    ## No `.+`/`.-`
+
+    ```matlab
+    [1, 2, 3] .+ [1, 1, 1]
+    ```
+    ''')
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ### ✅ Answer: `ERROR`
+
+    There's no such operator as `.+` or `.-` in MATLAB. The dot
+    only exists to distinguish element-wise from matrix versions
+    of `*`, `/`, and `^` — plain `+` and `-` are *already*
+    element-wise, so there's nothing for a dotted version to do
+    differently.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    📖 [Review: Class 24](https://BU-EK125.github.io/EK125/class/Class24.html)
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md('''
+    ## Row Vector Times Row Vector
+
+    ```matlab
+    [2, 3, 4] * [1, 1, 1]
+    [2, 3, 4] * [1, 1, 1]'
+    ```
+    ''')
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ### ✅ Answer: `ERROR`, then `9`
+
+    Two 1x3 row vectors: the inner dimensions are 3 and 1 -- they
+    don't match, so the first line errors. Transposing the second
+    vector into a 3x1 column fixes the shapes (1x3 times 3x1), and
+    the result is the familiar weighted-sum dot product:
+    `2+3+4 = 9`.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    📖 [Review: Class 24](https://BU-EK125.github.io/EK125/class/Class24.html)
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md('''
+    ## Logical Indexing's Shape
+
+    ```matlab
+    g = [5, 12, 3; 8, 1, 15];
+    g(g > 7)
+    ```
+    ''')
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ### ✅ Answer: `[8; 12; 15]`
+
+    Logical indexing always returns a **column vector**, no matter
+    the shape of the matrix it's drawn from -- here it reads `g`
+    column by column (`5, 8, 12, 1, 3, 15`) and keeps only the
+    entries over 7, in that order.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    📖 [Review: Class 23](https://BU-EK125.github.io/EK125/class/Class23.html)
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ## Plot Order and Indexing Gotchas
+
+    - Calling `plt.savefig()` *after* `plt.show()` can save a
+      blank image -- some backends clear the figure once it's been
+      shown
+    - `subplot(2, 2, 0)` is invalid in both MATLAB and matplotlib
+      -- panel numbering starts at **1**, not 0
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ### ✅ Takeaway
+
+    Save a figure *before* showing it, not after. And subplot
+    indices are always 1-based -- the first panel of any grid is
+    index 1, never 0.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    📖 [Review: Class 22](https://BU-EK125.github.io/EK125/class/Class22.html)
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ## Histogram Choices
+
+    200 resistor readings, and you want to see how their values
+    are spread out -- which plot, and how do you outline the bars?
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md('''
+    ### ✅ Answer
+
+    A **histogram** -- it's built to show the distribution of one
+    set of numeric values, not a relationship between two
+    variables (that's what a scatter plot is for).
+
+    ```python
+    plt.hist(data, bins=15, edgecolor='black')
+    ```
+
+    `edgecolor` outlines each bar so adjacent bars of similar
+    height stay visually distinct.
+    ''')
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    📖 [Review: Class 22](https://BU-EK125.github.io/EK125/class/Class22.html)
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md('''
+    ## Compound Logical Conditions
+
+    ```matlab
+    r = [15, 22, 8; 30, 5, 18];
+    r(r >= 10 & r <= 20) = 0;
+    ```
+    ''')
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ### ✅ Answer: `r = [0 22 8; 30 5 0]`
+
+    `15` and `18` fall between 10 and 20 (inclusive), so both
+    become `0`; `22`, `8`, `30`, and `5` don't. The key piece is
+    `&`, not `&&` -- `&&` only works between two single values, and
+    errors (or misbehaves) on a whole array of comparisons like
+    this one.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    📖 [Review: Class 23](https://BU-EK125.github.io/EK125/class/Class23.html)
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md('''
+    ## Corner Indexing
+
+    ```matlab
+    s = [1, 2, 3; 4, 5, 6; 7, 8, 9];
+    corners = s([1 end], [1 end]);
+    ```
+    ''')
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ### ✅ Answer: `corners = [1 3; 7 9]`
+
+    A 2-element index vector in *both* spots at once -- rows 1 and
+    end (3), columns 1 and end (3) -- pulls out all four corners
+    in one indexing expression, still in `s`'s own row/column
+    order.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    📖 [Review: Class 23](https://BU-EK125.github.io/EK125/class/Class23.html)
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md('''
+    ## `load()`'s Two Faces
+
+    ```matlab
+    save('data.mat', 'x', 'y');
+    clear
+    load('data.mat');      % line 1
+    s = load('data.mat');  % line 2
+    ```
+    ''')
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ### ✅ Answer
+
+    Line 1, with no output variable, brings `x` and `y` directly
+    into the workspace as ordinary variables. Line 2 instead
+    captures `load`'s return value in `s` -- and that return value
+    is always a **struct**, with `x` and `y` as fields (`s.x`,
+    `s.y`), not loose variables.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    📖 [Review: Class 25](https://BU-EK125.github.io/EK125/class/Class25.html)
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md('''
+    ## Local Functions Are File-Private
+
+    ```matlab
+    % mainCalc.m
+    function out = mainCalc(x)
+        out = helper(x) + 1;
+    end
+
+    function y = helper(x)
+        y = x * 2;
+    end
+    ```
+
+    From a *different* script, what happens when you call
+    `helper(5)` directly?
+    ''')
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ### ✅ Answer: an "undefined function" error
+
+    `helper` is a local function, defined below `mainCalc` in the
+    same file -- it's only visible to code *inside* `mainCalc.m`.
+    Calling `mainCalc(5)` from anywhere works fine (it uses
+    `helper` internally), but calling `helper` directly from a
+    different script fails, because local functions never become
+    part of MATLAB's regular, file-wide function namespace.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    📖 [Review: Class 26](https://BU-EK125.github.io/EK125/class/Class26.html)
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md('''
+    ## `help` Shows the Comment Block
+
+    ```matlab
+    function y = triple(x)
+    % TRIPLE Multiply input by 3.
+    %   y = triple(x)
+        y = 3 * x;
+    end
+    ```
+
+    What does `help triple` print in the Command Window?
+    ''')
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ### ✅ Answer
+
+    ```
+    TRIPLE Multiply input by 3.
+       y = triple(x)
+    ```
+
+    `help` prints the comment lines directly beneath the function
+    header -- not the code itself, and not anything above the
+    header either. That makes the comment block double as both
+    documentation and the help text a user sees.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    📖 [Review: Class 26](https://BU-EK125.github.io/EK125/class/Class26.html)
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md('''
+    ## `diff()`: Consecutive Differences
+
+    ```matlab
+    z = [10, 13, 9, 9, 20];
+    diff(z)
+    ```
+    ''')
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    ### ✅ Answer: `[3 -4 0 11]`
+
+    Each entry is one element minus the one before it:
+    `13-10=3`, `9-13=-4`, `9-9=0`, `20-9=11`. The result always has
+    **one fewer** element than the original vector -- there's no
+    "difference" defined for the very first entry.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
+    📖 [Review: Class 24](https://BU-EK125.github.io/EK125/class/Class24.html)
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md("""
     ## Nice Work
 
     A few cross-cutting habits that showed up again and again:
