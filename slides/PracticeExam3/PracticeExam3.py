@@ -428,7 +428,11 @@ def _(mo):
     ### ✅ D
 
     With no dimension given, `min` on a matrix defaults to
-    column-wise: `min(5,1)=1`, `min(2,9)=2`, `min(8,3)=3`.
+    column-wise:
+
+    - `min(5, 1) = 1`
+    - `min(2, 9) = 2`
+    - `min(8, 3) = 3`
     """)
     return
 
@@ -715,8 +719,13 @@ def _(mo):
     mo.md("""
     ### ✅ `[6 7 15 18 25]`
 
-    Running total of `w = [6 1 8 3 7]`: `6`, `6+1=7`, `7+8=15`,
-    `15+3=18`, `18+7=25`.
+    Running total of `w = [6 1 8 3 7]`:
+
+    - `6`
+    - `6 + 1 = 7`
+    - `7 + 8 = 15`
+    - `15 + 3 = 18`
+    - `18 + 7 = 25`
     """)
     return
 
@@ -872,8 +881,12 @@ def _(mo):
     mo.md("""
     ### ✅ `c = [13; 10; 13]`
 
-    Dimension 2 means row-wise: `5-1+9=13`, `-1+7+4=10`,
-    `8-1+6=13` -- using the already-updated `A` from part (b).
+    Dimension 2 means row-wise, using the already-updated `A` from
+    part (b):
+
+    - `5 - 1 + 9 = 13`
+    - `-1 + 7 + 4 = 10`
+    - `8 - 1 + 6 = 13`
     """)
     return
 
@@ -907,8 +920,10 @@ def _(mo):
     mo.md("""
     ### ✅ `d = [2 6]`
 
-    Column-wise min of `B = [2 9; 3 6]`: `min(2,3)=2`,
-    `min(9,6)=6`.
+    Column-wise min of `B = [2 9; 3 6]`:
+
+    - `min(2, 3) = 2`
+    - `min(9, 6) = 6`
     """)
     return
 
@@ -2578,9 +2593,15 @@ def _(mo):
     ### ✅ Answer: `[3 -4 0 11]`
 
     Each entry is one element minus the one before it:
-    `13-10=3`, `9-13=-4`, `9-9=0`, `20-9=11`. The result always has
-    **one fewer** element than the original vector -- there's no
-    "difference" defined for the very first entry.
+
+    - `13 - 10 = 3`
+    - `9 - 13 = -4`
+    - `9 - 9 = 0`
+    - `20 - 9 = 11`
+
+    The result always has **one fewer** element than the original
+    vector -- there's no "difference" defined for the very first
+    entry.
     """)
     return
 
