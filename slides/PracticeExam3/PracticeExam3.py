@@ -1033,6 +1033,21 @@ def _(mo):
 
     Two column vectors, same row count -- `[a, b]` concatenates
     them side by side into a two-column matrix.
+
+    For example, with `a = [1; 2; 3]` and `b = [4; 5; 6]`:
+
+    ```matlab
+    pairs =
+         1     4
+         2     5
+         3     6
+    ```
+
+    Row 1 is `a(1)` next to `b(1)`, row 2 is `a(2)` next to `b(2)`,
+    and so on -- each row of `pairs` pairs up one entry from `a`
+    with the matching entry from `b`. This only works because `a`
+    and `b` are both columns with the *same number of rows*; `[a,
+    b]` would error if their lengths didn't match.
     """)
     return
 
@@ -1071,6 +1086,31 @@ def _(mo):
     order's row, multiplied and summed against the price column,
     one grade-style total per row -- exactly like a matrix times a
     vector.
+
+    `price'` turns the 1x3 row `[0.25 0.10 0.05]` into a 3x1
+    column, so `parts` (orders x 3) times `price'` (3x1) is valid
+    and produces one total per order (orders x 1).
+
+    For example, with two orders:
+
+    ```matlab
+    parts = [2, 3, 1;
+             0, 5, 2];
+    ```
+
+    Order 1 is 2 bolts, 3 nuts, 1 washer; order 2 is 0 bolts, 5
+    nuts, 2 washers. Matrix multiplication computes each order's
+    total the same way you'd compute it by hand -- weight each
+    column by its price and add:
+
+    ```
+    cost(1) = 2(0.25) + 3(0.10) + 1(0.05) = 0.85
+    cost(2) = 0(0.25) + 5(0.10) + 2(0.05) = 0.60
+    ```
+
+    so `cost = [0.85; 0.60]`. Each row of `parts` is weighted by
+    the *same* `price` vector, which is exactly what matrix
+    multiplication does automatically, row by row.
     """)
     return
 
