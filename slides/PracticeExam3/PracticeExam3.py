@@ -351,8 +351,19 @@ def _(mo):
     mo.md('''
     ## Problem 2: Multiple Choice (c)
 
-    Given `A = [1 2 3; 4 5 6];` and `b = [7; 8];`, which statement
-    runs without an error?
+    Given:
+
+    ```
+    A =
+        1    2    3
+        4    5    6
+
+    b =
+        7
+        8
+    ```
+
+    which statement runs without an error?
 
     A. `C = [A; b];`
 
@@ -390,7 +401,15 @@ def _(mo):
     mo.md('''
     ## Problem 2: Multiple Choice (d)
 
-    Given `mat = [5 2 8; 1 9 3];`, what does `min(mat)` return?
+    Given:
+
+    ```
+    mat =
+        5    2    8
+        1    9    3
+    ```
+
+    what does `min(mat)` return?
 
     A. `[2; 1]`
 
@@ -610,7 +629,17 @@ def _(mo):
     ## Problem 3: Expression Evaluation (b)
 
     ```matlab
-    N = [2, 4; 6, 8; 1, 3];
+    N = [2, 4; 6, 8; 1, 3]
+    ```
+
+    ```
+    N =
+        2    4
+        6    8
+        1    3
+    ```
+
+    ```matlab
     N + [1; 2]
     ```
     ''')
@@ -706,7 +735,17 @@ def _(mo):
     ## Problem 4: Code Tracing
 
     ```matlab
-    A = [5, 2, 9; 1, 7, 4; 8, 3, 6];
+    A = [5, 2, 9; 1, 7, 4; 8, 3, 6]
+    ```
+
+    ```
+    A =
+        5    2    9
+        1    7    4
+        8    3    6
+    ```
+
+    ```matlab
     B = A([1 3], 2:3);
     A(A < 4) = -1;
     c = sum(A, 2);
@@ -745,8 +784,11 @@ def _(mo):
     mo.md('''
     ## Problem 4 (a): `B = A([1 3], 2:3)`
 
-    ```matlab
-    A = [5, 2, 9; 1, 7, 4; 8, 3, 6];
+    ```
+    A =
+        5    2    9
+        1    7    4
+        8    3    6
     ```
     ''')
     return
@@ -776,8 +818,11 @@ def _(mo):
     mo.md('''
     ## Problem 4 (b): `A(A < 4) = -1`
 
-    ```matlab
-    A = [5, 2, 9; 1, 7, 4; 8, 3, 6];
+    ```
+    A =
+        5    2    9
+        1    7    4
+        8    3    6
     ```
 
     (`A` is still unchanged at this point.)
@@ -810,8 +855,11 @@ def _(mo):
     mo.md('''
     ## Problem 4 (c): `c = sum(A, 2)`
 
-    ```matlab
-    A = [5, -1, 9; -1, 7, 4; 8, -1, 6];
+    ```
+    A =
+         5    -1     9
+        -1     7     4
+         8    -1     6
     ```
 
     (This is `A` after part (b)'s update.)
@@ -843,9 +891,13 @@ def _(mo):
     mo.md('''
     ## Problem 4 (d): `d = min(B)`
 
-    ```matlab
-    B = [2, 9; 3, 6];   % from part (a)
     ```
+    B =
+        2    9
+        3    6
+    ```
+
+    (This is `B` from part (a).)
     ''')
     return
 
@@ -874,9 +926,13 @@ def _(mo):
     mo.md('''
     ## Problem 4 (e): `e = B(:)'`
 
-    ```matlab
-    B = [2, 9; 3, 6];   % from part (a)
     ```
+    B =
+        2    9
+        3    6
+    ```
+
+    (This is `B` from part (a).)
     ''')
     return
 
@@ -1928,7 +1984,15 @@ def _(mo):
     M = [6, 15, 22, 3;
          27, 8, 13, 19;
          4, 31, 10, 17;
-         12, 24, 5, 29];
+         12, 24, 5, 29]
+    ```
+
+    ```
+    M =
+         6    15    22     3
+        27     8    13    19
+         4    31    10    17
+        12    24     5    29
     ```
 
     Four tasks below, each working on this (or any) 4x4 matrix.
@@ -2135,7 +2199,16 @@ def _(mo):
     ## Dimension Arguments in `max`
 
     ```matlab
-    mat = [3, 8, 2; 9, 1, 6];
+    mat = [3, 8, 2; 9, 1, 6]
+    ```
+
+    ```
+    mat =
+        3    8    2
+        9    1    6
+    ```
+
+    ```matlab
     max(mat, 2)
     max(mat, [], 2)
     ```
@@ -2146,7 +2219,19 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md("""
-    ### ✅ Answer: `[3 8 2; 9 2 6]`, then `[8; 9]`
+    ### ✅ Answer
+
+    ```
+    ans =
+        3    8    2
+        9    2    6
+    ```
+
+    ```
+    ans =
+        8
+        9
+    ```
 
     `max(mat, 2)` has **no dimension in it at all** — `2` here is
     just a second array, compared elementwise against `mat` (so
@@ -2205,7 +2290,16 @@ def _(mo):
     ## Logical Indexing's Shape
 
     ```matlab
-    g = [5, 12, 3; 8, 1, 15];
+    g = [5, 12, 3; 8, 1, 15]
+    ```
+
+    ```
+    g =
+         5    12     3
+         8     1    15
+    ```
+
+    ```matlab
     g(g > 7)
     ```
     ''')
@@ -2215,7 +2309,14 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md("""
-    ### ✅ Answer: `[8; 12; 15]`
+    ### ✅ Answer
+
+    ```
+    ans =
+         8
+        12
+        15
+    ```
 
     Logical indexing always returns a **column vector**, no matter
     the shape of the matrix it's drawn from -- here it reads `g`
@@ -2239,7 +2340,16 @@ def _(mo):
     ## Compound Logical Conditions
 
     ```matlab
-    r = [6, 23, 8; 31, 9, 27];
+    r = [6, 23, 8; 31, 9, 27]
+    ```
+
+    ```
+    r =
+         6    23     8
+        31     9    27
+    ```
+
+    ```matlab
     r(r > 12 & r < 29) = 0;
     ```
     ''')
@@ -2249,7 +2359,13 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md("""
-    ### ✅ Answer: `r = [6 0 8; 31 9 0]`
+    ### ✅ Answer
+
+    ```
+    r =
+         6     0     8
+        31     9     0
+    ```
 
     `23` and `27` are strictly between 12 and 29, so both become
     `0`; `6`, `8`, `31`, and `9` don't. The key piece is `&`, not
@@ -2273,7 +2389,17 @@ def _(mo):
     ## Indexing in Both Dimensions at Once
 
     ```matlab
-    s = [1, 2, 3; 4, 5, 6; 7, 8, 9];
+    s = [1, 2, 3; 4, 5, 6; 7, 8, 9]
+    ```
+
+    ```
+    s =
+        1    2    3
+        4    5    6
+        7    8    9
+    ```
+
+    ```matlab
     picked = s([1 end], [1 end]);
     ```
     ''')
@@ -2283,7 +2409,13 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md("""
-    ### ✅ Answer: `picked = [1 3; 7 9]`
+    ### ✅ Answer
+
+    ```
+    picked =
+        1    3
+        7    9
+    ```
 
     A 2-element index vector in *both* spots at once -- rows 1 and
     end (3), columns 1 and end (3) -- pulls out four entries in a
