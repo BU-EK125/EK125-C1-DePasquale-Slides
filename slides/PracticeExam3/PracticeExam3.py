@@ -1990,22 +1990,16 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md("""
-    - **The `max(mat, 2)` trap** — a dimension argument needs the
-      empty-bracket placeholder
-    - **Implicit expansion that works** — when a mismatched shape
-      broadcasts instead of erroring
-    - **No `.+`/`.-`** — those dotted operators don't exist
-    - **Row vector times row vector** — why it errors, and the
-      transpose fix
+    - **`max`'s dimension argument** — a quirk of how the empty
+      placeholder works
+    - **Operators that don't exist** — a couple of dotted forms you
+      might expect but won't find
     - **Logical indexing's shape** — always a column, no matter the
       source matrix
-    - **Plot order and indexing gotchas** — `savefig` before `show`;
-      subplots are 1-based
-    - **Histogram choices** — picking it for distribution shape, and
-      outlining its bars
     - **Compound logical conditions** — `&` on a whole condition,
       never `&&`
-    - **Corner indexing** — picking entries in both dimensions at once
+    - **Indexing in both dimensions at once** — a compact way to
+      pick out several entries together
     - **`load()`'s two faces** — a struct vs. ordinary workspace
       variables
     - **Local functions are file-private** — invisible outside their
@@ -2019,7 +2013,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md('''
-    ## The `max(mat, 2)` Trap
+    ## Dimension Arguments in `max`
 
     ```matlab
     mat = [3, 8, 2; 9, 1, 6];
@@ -2055,45 +2049,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md('''
-    ## Implicit Expansion That Works
-
-    ```matlab
-    P = [1, 2, 3; 4, 5, 6];
-    P + [100; 200]
-    ```
-
-    Compare this with Problem 3(b) above, where `N + [1; 2]`
-    errored.
-    ''')
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md("""
-    ### ✅ Answer: `[101 102 103; 204 205 206]`
-
-    This time the column vector's length (2) matches `P`'s **row
-    count** (2) — so implicit expansion adds `100` across every
-    entry of row 1 and `200` across every entry of row 2. The
-    earlier error wasn't about columns vs. rows in general, it was
-    specifically that the row counts didn't match.
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md("""
-    📖 [Review: Class 24](https://BU-EK125.github.io/EK125/class/Class24.html)
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md('''
-    ## No `.+`/`.-`
+    ## Operators That Don't Exist
 
     ```matlab
     [1, 2, 3] .+ [1, 1, 1]
@@ -2112,41 +2068,6 @@ def _(mo):
     of `*`, `/`, and `^` — plain `+` and `-` are *already*
     element-wise, so there's nothing for a dotted version to do
     differently.
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md("""
-    📖 [Review: Class 24](https://BU-EK125.github.io/EK125/class/Class24.html)
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md('''
-    ## Row Vector Times Row Vector
-
-    ```matlab
-    [2, 3, 4] * [1, 1, 1]
-    [2, 3, 4] * [1, 1, 1]'
-    ```
-    ''')
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md("""
-    ### ✅ Answer: `ERROR`, then `9`
-
-    Two 1x3 row vectors: the inner dimensions are 3 and 1 -- they
-    don't match, so the first line errors. Transposing the second
-    vector into a 3x1 column fixes the shapes (1x3 times 3x1), and
-    the result is the familiar weighted-sum dot product:
-    `2+3+4 = 9`.
     """)
     return
 
@@ -2195,84 +2116,12 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md("""
-    ## Plot Order and Indexing Gotchas
-
-    - Calling `plt.savefig()` *after* `plt.show()` can save a
-      blank image -- some backends clear the figure once it's been
-      shown
-    - `subplot(2, 2, 0)` is invalid in both MATLAB and matplotlib
-      -- panel numbering starts at **1**, not 0
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md("""
-    ### ✅ Takeaway
-
-    Save a figure *before* showing it, not after. And subplot
-    indices are always 1-based -- the first panel of any grid is
-    index 1, never 0.
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md("""
-    📖 [Review: Class 22](https://BU-EK125.github.io/EK125/class/Class22.html)
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md("""
-    ## Histogram Choices
-
-    200 resistor readings, and you want to see how their values
-    are spread out -- which plot, and how do you outline the bars?
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md('''
-    ### ✅ Answer
-
-    A **histogram** -- it's built to show the distribution of one
-    set of numeric values, not a relationship between two
-    variables (that's what a scatter plot is for).
-
-    ```python
-    plt.hist(data, bins=15, edgecolor='black')
-    ```
-
-    `edgecolor` outlines each bar so adjacent bars of similar
-    height stay visually distinct.
-    ''')
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md("""
-    📖 [Review: Class 22](https://BU-EK125.github.io/EK125/class/Class22.html)
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
     mo.md('''
     ## Compound Logical Conditions
 
     ```matlab
-    r = [15, 22, 8; 30, 5, 18];
-    r(r >= 10 & r <= 20) = 0;
+    r = [6, 23, 8; 31, 9, 27];
+    r(r > 12 & r < 29) = 0;
     ```
     ''')
     return
@@ -2281,13 +2130,12 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md("""
-    ### ✅ Answer: `r = [0 22 8; 30 5 0]`
+    ### ✅ Answer: `r = [6 0 8; 31 9 0]`
 
-    `15` and `18` fall between 10 and 20 (inclusive), so both
-    become `0`; `22`, `8`, `30`, and `5` don't. The key piece is
-    `&`, not `&&` -- `&&` only works between two single values, and
-    errors (or misbehaves) on a whole array of comparisons like
-    this one.
+    `23` and `27` are strictly between 12 and 29, so both become
+    `0`; `6`, `8`, `31`, and `9` don't. The key piece is `&`, not
+    `&&` -- `&&` only works between two single values, and errors
+    (or misbehaves) on a whole array of comparisons like this one.
     """)
     return
 
@@ -2303,11 +2151,11 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md('''
-    ## Corner Indexing
+    ## Indexing in Both Dimensions at Once
 
     ```matlab
     s = [1, 2, 3; 4, 5, 6; 7, 8, 9];
-    corners = s([1 end], [1 end]);
+    picked = s([1 end], [1 end]);
     ```
     ''')
     return
@@ -2316,12 +2164,12 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md("""
-    ### ✅ Answer: `corners = [1 3; 7 9]`
+    ### ✅ Answer: `picked = [1 3; 7 9]`
 
     A 2-element index vector in *both* spots at once -- rows 1 and
-    end (3), columns 1 and end (3) -- pulls out all four corners
-    in one indexing expression, still in `s`'s own row/column
-    order.
+    end (3), columns 1 and end (3) -- pulls out four entries in a
+    single indexing expression, still arranged in `s`'s own
+    row/column order.
     """)
     return
 
