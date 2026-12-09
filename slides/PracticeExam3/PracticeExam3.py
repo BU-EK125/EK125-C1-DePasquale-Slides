@@ -278,8 +278,11 @@ def _(mo):
     What does `linspace(0, 1, 6)` create?
 
     A. `[0 0.25 0.5 0.75 1.0]`
+
     B. `[0 0.2 0.4 0.6 0.8 1.0]`
+
     C. `[0 1 2 3 4 5 6]`
+
     D. `[0 0.1667 0.3333 0.5 0.6667 0.8333]`
     ''')
     return
@@ -313,8 +316,11 @@ def _(mo):
     `plot(x, y, 'm-.d')`?
 
     A. `plot(x, y, 'm-.d')`
+
     B. `plt.plot(y, x, 'm-.d')`
+
     C. `plt.plot(x, y, 'm-.d')`
+
     D. `plt.plot(x, y, color='m')`
     ''')
     return
@@ -349,8 +355,11 @@ def _(mo):
     runs without an error?
 
     A. `C = [A; b];`
+
     B. `C = [A, b];`
+
     C. `C = [A; b'];`
+
     D. `C = [b; A];`
     ''')
     return
@@ -384,8 +393,11 @@ def _(mo):
     Given `mat = [5 2 8; 1 9 3];`, what does `min(mat)` return?
 
     A. `[2; 1]`
+
     B. `1`
+
     C. `[1 9 3]`
+
     D. `[1 2 3]`
     ''')
     return
@@ -418,8 +430,11 @@ def _(mo):
     Which matplotlib call makes a histogram with 20 bins?
 
     A. `plt.hist(data, bins=20)`
+
     B. `plt.hist(data, numbins=20)`
+
     C. `plt.hist(data, size=20)`
+
     D. `plt.bar(data, 20)`
     ''')
     return
@@ -452,8 +467,11 @@ def _(mo):
     Given `v = [3 8 1 6 4];`, what does `v(end:-2:1)` return?
 
     A. `[3 1 4]`
+
     B. `[4 6 1 8 3]`
+
     C. `[4 1 3]`
+
     D. An error
     ''')
     return
@@ -487,8 +505,11 @@ def _(mo):
     load for 40 beams?
 
     A. Histogram
+
     B. Pie chart
+
     C. Scatter plot
+
     D. Bar chart
     """)
     return
@@ -522,8 +543,11 @@ def _(mo):
     If `A` is 3x2 and `B` is 3x2, what is the size of `A' * B`?
 
     A. 3x3
+
     B. 2x2
+
     C. 3x2
+
     D. An error
     ''')
     return
@@ -718,9 +742,13 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md("""
+    mo.md('''
     ## Problem 4 (a): `B = A([1 3], 2:3)`
-    """)
+
+    ```matlab
+    A = [5, 2, 9; 1, 7, 4; 8, 3, 6];
+    ```
+    ''')
     return
 
 
@@ -745,9 +773,15 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md("""
+    mo.md('''
     ## Problem 4 (b): `A(A < 4) = -1`
-    """)
+
+    ```matlab
+    A = [5, 2, 9; 1, 7, 4; 8, 3, 6];
+    ```
+
+    (`A` is still unchanged at this point.)
+    ''')
     return
 
 
@@ -773,9 +807,15 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md("""
+    mo.md('''
     ## Problem 4 (c): `c = sum(A, 2)`
-    """)
+
+    ```matlab
+    A = [5, -1, 9; -1, 7, 4; 8, -1, 6];
+    ```
+
+    (This is `A` after part (b)'s update.)
+    ''')
     return
 
 
@@ -800,9 +840,13 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md("""
+    mo.md('''
     ## Problem 4 (d): `d = min(B)`
-    """)
+
+    ```matlab
+    B = [2, 9; 3, 6];   % from part (a)
+    ```
+    ''')
     return
 
 
@@ -827,9 +871,13 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md("""
+    mo.md('''
     ## Problem 4 (e): `e = B(:)'`
-    """)
+
+    ```matlab
+    B = [2, 9; 3, 6];   % from part (a)
+    ```
+    ''')
     return
 
 
@@ -1359,8 +1407,11 @@ def _(mo):
     a newline?
 
     A. `fprintf('Load: F N\\n');`
+
     B. `fprintf('Load: %d N\\n');`
+
     C. `fprintf('Load: %s N\\n', 'F');`
+
     D. `fprintf('Load: %d N\\n', F);`
     ''')
     return
@@ -1395,8 +1446,11 @@ def _(mo):
     line. Which statement reads it into a numeric matrix?
 
     A. `data = fopen('temps.txt');`
+
     B. `data = fprintf('temps.txt');`
+
     C. `data = load('temps.txt');`
+
     D. `data = save('temps.txt');`
     ''')
     return
@@ -1431,8 +1485,11 @@ def _(mo):
     Which call stores only the perimeter in `p`?
 
     A. `p = rectInfo(3, 4);`
+
     B. `[~, p] = rectInfo(3, 4);`
+
     C. `[p] = rectInfo(3, 4);`
+
     D. `p = perim(3, 4);`
     ''')
     return
@@ -1468,8 +1525,11 @@ def _(mo):
     load('trial.mat');` which statement is true?
 
     A. `v` and `t` are both in the workspace as ordinary variables
+
     B. Only `v` is in the workspace
+
     C. A structure named `trial` is in the workspace
+
     D. The workspace is empty, because `clear` ran last
     ''')
     return
@@ -1511,8 +1571,11 @@ def _(mo):
     ```
 
     A. `b = 6`
+
     B. `b = 5`
+
     C. An error, because the output `y` is never assigned a value
+
     D. `b = []`
     ''')
     return
@@ -1547,8 +1610,11 @@ def _(mo):
     What does `fprintf('%.3f\\n', 2/3)` print?
 
     A. `0.666`
+
     B. `0.667`
+
     C. `0.6667`
+
     D. `2/3`
     ''')
     return
@@ -1581,8 +1647,11 @@ def _(mo):
     What does `sort([4 1 3; 2 5 0], 2, 'descend')` return?
 
     A. `[4 5 3; 2 1 0]`
+
     B. `[5 4 3; 2 1 0]`
+
     C. `[0 1 2; 3 4 5]`
+
     D. `[4 3 1; 5 2 0]`
     ''')
     return
@@ -1618,8 +1687,11 @@ def _(mo):
     function?
 
     A. The scripts can then share variables through the workspace
+
     B. The function will no longer need any inputs
+
     C. A fix or change only has to be made in one place
+
     D. MATLAB runs code inside functions without checking for
        errors
     """)
