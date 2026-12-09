@@ -1544,6 +1544,13 @@ def _(mo):
     want -- it skips `area`, so the second position, `p`, catches
     `perim`. `[p] = rectInfo(3, 4)` (C) would catch `area` instead,
     since outputs fill in from the left.
+
+    **Reminder:** this is a different `~` than the one you've seen
+    before. In a condition like `~isfolder(...)`, `~` means logical
+    **NOT**. On the left side of an assignment, in a spot where an
+    output variable would normally go, `~` instead means "skip this
+    output" -- same symbol, different job depending on where it
+    appears.
     """)
     return
 
